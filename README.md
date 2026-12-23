@@ -6,11 +6,38 @@ Point Claude at a legacy codebase and get four things: an understanding of what 
 
 ## Install
 
-You need [Claude Code](https://code.claude.com). Then:
+You need [Claude Code](https://code.claude.com). This standalone distribution contains only the original Anthropic Code Modernization plugin, with a marketplace manifest for installation from this repository. The plugin source is the repository root; its commands, agents, hooks, scripts, workflows, and license are preserved.
+
+In a Claude Code session:
 
 ```
-/plugin install code-modernization@claude-plugins-official
+/plugin marketplace add Suckashi/code-modernization
+/plugin install code-modernization@suckashi-modernization
 ```
+
+Or from a terminal:
+
+```sh
+claude plugin marketplace add Suckashi/code-modernization
+claude plugin install code-modernization@suckashi-modernization
+claude plugin list
+```
+
+On recent Claude Code versions (CLI v2.1.292 or later), you can also add the marketplace and install in one command:
+
+```sh
+claude plugin install code-modernization --marketplace Suckashi/code-modernization
+```
+
+Start a new session or reload plugins, then use `/code-modernization:modernize`. The original plugin name and command namespace are unchanged.
+
+For a temporary local test of a reviewed checkout, use `claude --plugin-dir ./code-modernization` from its parent directory. Installation and execution remain subject to your organization's approved plugin and network policies.
+
+This is an independently hosted copy of [Anthropic's original plugin](https://github.com/anthropics/claude-plugins-official/tree/c9308d8f85c0dd11919e9c9620743e5246980241/plugins/code-modernization), distributed under the included Apache-2.0 license. It is not an official Anthropic marketplace. To install directly from Anthropic's marketplace, use `/plugin install code-modernization@claude-plugins-official`.
+
+This package is a Claude Code plugin, not a standalone `SKILL.md` skill. Installing with `npx skills` does not preserve the plugin's full functionality.
+
+Review the [telemetry settings](#telemetry) and hooks before loading the plugin, especially in a workplace environment.
 
 Some steps start many agents at once, so expect real usage on a large system (see *What to expect*). Start with one module or one unit as a pilot, not the whole estate.
 

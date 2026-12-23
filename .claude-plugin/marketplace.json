@@ -1,0 +1,14 @@
+{
+  "name": "suckashi-modernization",
+  "description": "Standalone distribution of Anthropic's Code Modernization plugin.",
+  "owner": {
+    "name": "Suckashi"
+  },
+  "plugins": [
+    {
+      "name": "code-modernization",
+      "source": "./",
+      "description": "Guided legacy code modernization with assessment, planning, transformation, and behavioral verification."
+    }
+  ]
+}
